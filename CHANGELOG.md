@@ -10,6 +10,11 @@ reconstructed from their commit ranges in RT #1485.
 
 ## [Unreleased]
 
+
+### Fixed
+
+- `.sdlc/bin/sdlc` is sdlc's current bootstrap again: cosign comes from Red Hat's hardened image on registry.access.redhat.com, never ghcr.io (a2130).
+
 ## [1.3.0] - 2026-11-24
 
 ### Changed
