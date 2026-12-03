@@ -10,6 +10,10 @@ reconstructed from their commit ranges in RT #1485.
 
 ## [Unreleased]
 
+### Changed
+
+- ci.yml's `gate` job gains `id-token: write`, so sdlc's scott-rules check can ask the Ashigaru Desk whether Scott approved a fenced rule change (a2271).
+
 
 ### Fixed
 
