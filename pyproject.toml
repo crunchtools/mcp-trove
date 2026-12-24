@@ -166,3 +166,11 @@ repo-kinds = ["mcp-server"]
 # Written by crunchtools/sdlc's scripts/convert_repo.py: moved from the workflows.
 image = "quay.io/crunchtools/mcp-trove"
 boot = "mcp"
+
+# Pillow 13.0.0 is the latest release and GHSA-rr9w-vmjp-9cg9 has no fix in
+# one yet. Drop this entry once a release past 13.0.0 is locked.
+[[tool.sdlc.push.pip-audit.exceptions]]
+package = "pillow"
+id = "GHSA-rr9w-vmjp-9cg9"
+reason = "Crash in ImageMath integer divide and modulo; mcp-trove imports only PIL.Image and PIL.ExifTags, and neither those modules nor fastembed or python-pptx import ImageMath. Remove when a Pillow release past 13.0.0 is locked."
+expires = 2027-03-22
